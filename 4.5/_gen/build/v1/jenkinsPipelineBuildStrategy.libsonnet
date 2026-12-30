@@ -1,0 +1,18 @@
+{
+  local d = (import 'doc-util/main.libsonnet'),
+  '#':: d.pkg(name='jenkinsPipelineBuildStrategy', url='', help='"JenkinsPipelineBuildStrategy holds parameters specific to a Jenkins Pipeline build."'),
+  '#mapEnv':: d.fn(help='"env contains additional environment variables you want to pass into a build pipeline."\n\n**Note:** This function maps each element using the provided function', args=[d.arg(name='f', type=d.T['function'])]),
+  mapEnv(f): { env: std.map(f, super.env) },
+  '#mapEnvByName':: d.fn(help='"env contains additional environment variables you want to pass into a build pipeline."\n\n**Note:** This function maps the element matching name using the provided function', args=[d.arg(name='name', type=d.T.string), d.arg(name='transformFunc', type=d.T['function'])]),
+  mapEnvByName(name, transformFunc): { env: [if c.name == name then transformFunc(c) else c for c in super.env] },
+  '#withEnv':: d.fn(help='"env contains additional environment variables you want to pass into a build pipeline."', args=[d.arg(name='env', type=d.T.array)]),
+  withEnv(env): { env: if std.isArray(v=env) then env else [env] },
+  '#withEnvMixin':: d.fn(help='"env contains additional environment variables you want to pass into a build pipeline."\n\n**Note:** This function appends passed data to existing values', args=[d.arg(name='env', type=d.T.array)]),
+  withEnvMixin(env): { env+: if std.isArray(v=env) then env else [env] },
+  '#withJenkinsfile':: d.fn(help='"Jenkinsfile defines the optional raw contents of a Jenkinsfile which defines a Jenkins pipeline build."', args=[d.arg(name='jenkinsfile', type=d.T.string)]),
+  withJenkinsfile(jenkinsfile): { jenkinsfile: jenkinsfile },
+  '#withJenkinsfilePath':: d.fn(help='"JenkinsfilePath is the optional path of the Jenkinsfile that will be used to configure the pipeline relative to the root of the context (contextDir). If both JenkinsfilePath & Jenkinsfile are both not specified, this defaults to Jenkinsfile in the root of the specified contextDir."', args=[d.arg(name='jenkinsfilePath', type=d.T.string)]),
+  withJenkinsfilePath(jenkinsfilePath): { jenkinsfilePath: jenkinsfilePath },
+  '#mixin': 'ignore',
+  mixin: self,
+}
